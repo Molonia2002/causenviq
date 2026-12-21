@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="dark"><title>Causenviq · Incident Intelligence</title><style>:root{color-scheme:dark;--bg:#080f19;--panel:#101c2a;--panel2:#132232;--line:#263a4a;--text:#e9f2f6;--muted:#9ab1c0;--teal:#64e6c6;--amber:#ffc47d;--radius:12px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);min-width:0}button,input,select,textarea{font:inherit}button,select{cursor:pointer}button:disabled,input:disabled{cursor:not-allowed;opacity:.48}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #64e6c6;outline-offset:3px}button{color:inherit}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.35rem,3vw,2.15rem);letter-spacing:-.045em;line-height:1.15}h2{font-size:1.05rem;letter-spacing:-.02em}h3{font-size:1.08rem;line-height:1.3}p{line-height:1.5;color:var(--muted)}small{color:var(--muted);font-size:.77rem}.top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:15px clamp(14px,3vw,32px);background:#0c1723}.brand{display:flex;gap:11px;align-items:center;min-width:0}.brand strong{display:block;font-size:1.45rem;letter-spacing:-.045em;line-height:1}.brand small{display:block;margin-top:5px}.emblem{width:40px;height:40px;flex-shrink:0;border:1px solid #37675f;border-radius:11px;background:#10332f;position:relative;display:grid;place-items:center;overflow:hidden}.emblem span{width:24px;height:24px;border:1.5px solid var(--teal);transform:rotate(45deg);border-radius:4px}.emblem i{width:28px;height:1px;position:absolute;transform:rotate(-45deg);background:var(--teal)}.emblem b{width:28px;height:1px;position:absolute;transform:rotate(45deg);background:var(--teal)}.top-actions,.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.workspace{max-width:1320px;margin:auto;padding:24px clamp(12px,3vw,32px)}.case-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:20px}.case-title{min-width:0}.case-title p{margin-top:10px}.eyebrow{font-size:.76rem;font-weight:750;letter-spacing:.12em;color:var(--teal);margin-bottom:8px}.controls{flex:0 1 275px;min-width:200px}.controls label{display:block;color:var(--muted);font-size:.75rem;margin:0 0 7px}.controls select{width:100%}select,input:not([type=checkbox]),textarea{background:#0b1622;border:1px solid #314858;border-radius:8px;color:var(--text);padding:10px}select{max-width:100%}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.metric{display:flex;flex-direction:column;gap:6px;background:linear-gradient(145deg,#132334,#101c2a);border:1px solid var(--line);border-radius:var(--radius);padding:15px;min-width:0}.metric>span{font-size:.77rem;color:var(--muted)}.metric strong{font-size:clamp(1.25rem,2.7vw,2rem);font-weight:680;letter-spacing:-.05em;overflow-wrap:anywhere;color:var(--text)}.chip{display:inline-flex;align-items:center;border-radius:5px;padding:4px 7px;font-size:.68rem;font-weight:750;letter-spacing:.025em;line-height:1.2;white-space:normal;overflow-wrap:anywhere}.chip.neutral{background:#233647;color:#c9d9e2}.chip.teal{color:#90f2d9;background:#173b3a;border:1px solid #2a665b}.chip.amber{color:#ffdbab;background:#392a1f;border:1px solid #654b32}.btn{border:1px solid #3b5161;border-radius:8px;padding:9px 13px;font-weight:650;line-height:1.3;min-height:37px;white-space:normal}.btn.primary{background:var(--teal);color:#06251f;border-color:#64e6c6}.btn.primary:hover:not(:disabled){background:#9ff3df}.btn.secondary{background:#172838;color:#d7e8ef}.btn.secondary:hover:not(:disabled){background:#223b4c}.banner{border:1px solid #334652;border-radius:8px;padding:11px 13px;line-height:1.5;font-size:.82rem;margin:10px 0;color:#cbdbe2;background:#111f2d}.banner.demo{border-color:#59472f;background:#261e1a;color:#f2d4ad}.banner.error{border-color:#844c4e;background:#381d26;color:#ffbdc0}.banner.success{border-color:#346c5d;background:#132f29;color:#b6f8e0}.banner.info{border-color:#345364}.tabs{display:flex;overflow-x:auto;gap:3px;border-bottom:1px solid var(--line);margin-top:19px;scrollbar-width:thin}.tabs button{white-space:nowrap;background:none;border:none;border-bottom:2px solid transparent;padding:12px 15px;color:var(--muted);font-weight:650}.tabs button.active{color:var(--teal);border-bottom-color:var(--teal);background:#10232a}.content{display:flex;flex-direction:column;gap:14px;margin-top:17px}.panel{padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);min-width:0}.panel-title{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:15px}.panel-title p{font-size:.82rem;margin-top:5px}.chain{display:flex;align-items:stretch;justify-content:space-between;gap:7px}.chain div{background:var(--panel2);border:1px solid #2b4351;display:flex;flex-direction:column;gap:6px;padding:13px;border-radius:9px;flex:1;min-width:0}.chain div span{font-weight:700;color:var(--teal);width:23px;height:23px;border-radius:6px;background:#1d403e;display:grid;place-items:center}.chain div b{font-size:.92rem}.chain>i{font-style:normal;color:var(--teal);align-self:center;font-size:1.1rem}.two{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}.primary-hyp{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.primary-hyp h3,.primary-hyp h2{font-size:1.3rem;margin:9px 0 4px}.primary-hyp p{font-size:.82rem}.score{flex-shrink:0;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px}.score strong{font-size:2rem;letter-spacing:-.07em;color:var(--teal);line-height:1}.score strong small{font-size:1rem;letter-spacing:normal}.score>span{font-size:.67rem;color:var(--muted)}.bar,.rank-bar{height:8px;background:#263b48;border-radius:5px;display:block;overflow:hidden}.bar{margin:17px 0}.bar i,.rank-bar i{display:block;height:100%;background:linear-gradient(90deg,#35aa92,#76e7ca);border-radius:5px}.signal-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:17px 0}.signal-summary div{font-size:.73rem;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:10px}.signal-summary b{display:block;color:var(--text);font-size:1.2rem;margin-bottom:4px}.timeline{display:flex;flex-direction:column;gap:0}.time-item{display:grid;grid-template-columns:65px 14px 1fr;gap:9px;align-items:start;padding:0 0 12px}.time-item time{font-size:.72rem;color:var(--muted);padding-top:3px}.time-track{height:100%;border-left:1px solid #345c60;margin-left:5px;position:relative}.time-track i{position:absolute;top:5px;left:-4px;width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px #1b3d3c}.time-item b{display:block;font-size:.82rem}.time-item small{display:block;margin-top:3px}.untimed{padding:10px;border-top:1px dashed var(--line);font-size:.82rem}.untimed p{font-size:.74rem}.rank-list{display:flex;flex-direction:column;gap:8px}.rank{display:grid;grid-template-columns:minmax(110px,1fr) minmax(60px,1fr) 48px;gap:12px;align-items:center;text-align:left;background:#112232;border:1px solid var(--line);border-radius:8px;padding:10px}.rank:hover{border-color:var(--teal)}.rank b{text-align:right;color:var(--teal);font-size:.84rem}.filter-row{display:flex;gap:8px;margin-bottom:12px}.filter-row input{flex:1;min-width:0}.record-list{display:grid;gap:9px}.record{background:#122232;border:1px solid var(--line);padding:13px;border-radius:9px}.record.excluded{opacity:.58}.record-top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.issue-key{font-size:.76rem;color:var(--teal);margin-left:8px}.include{font-size:.78rem;color:var(--muted);display:flex;gap:5px;align-items:center}.record-open{background:none;border:0;padding:10px 0 5px;display:flex;justify-content:space-between;text-align:left;width:100%;gap:12px}.record-open span{color:var(--teal)}.record p,.excerpt p{font-size:.83rem;white-space:pre-wrap;overflow-wrap:anywhere}.record small{display:block;margin-top:8px}.hyp-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px}.hypothesis-list{display:flex;gap:8px;flex-direction:column}.hyp-option{background:#112232;border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;gap:5px;padding:11px;text-align:left}.hyp-option.active{border-color:var(--teal);background:#163133}.hyp-option b{font-size:.92rem}.hyp-option span{color:var(--muted);font-size:.76rem}.formula{display:flex;gap:10px;flex-wrap:wrap;padding:13px;margin-top:14px;background:#0b1723;border-radius:8px;font-size:.81rem}.formula span:first-child{color:var(--teal)}.formula span:nth-child(2){color:var(--amber)}.subhead{font-size:.91rem;margin:19px 0 9px}.amber-text{color:var(--amber)}.signal{margin-bottom:8px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#132334}.signal-label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.82rem}.excerpt{margin-top:9px;border-left:2px solid #40606d;padding-left:9px}.excerpt b{font-size:.74rem;color:var(--teal)}.checks{padding-left:20px;line-height:1.6;color:#c6d9e4;font-size:.86rem}.review-head{display:flex;justify-content:space-between;gap:8px;align-items:center}.review-head h3{margin-top:8px}.review-head>strong{color:var(--teal);font-size:1.45rem}.check-list{display:flex;flex-direction:column;gap:8px}.check{display:flex;align-items:flex-start;gap:11px;padding:13px;border:1px solid var(--line);border-radius:8px;background:#112232}.check input,.include input{accent-color:var(--teal);width:17px;height:17px;flex-shrink:0}.check b{display:block;font-size:.87rem;line-height:1.5}.check small{display:block;margin-top:5px}.approval{margin-top:16px;display:flex;flex-direction:column;gap:10px}.approval .btn{align-self:flex-end}textarea{width:100%;min-height:340px;resize:vertical;font-family:ui-monospace,Consolas,monospace;font-size:.8rem;line-height:1.55}.actions{margin-top:10px}.empty{padding:28px 12px;text-align:center;color:var(--muted)}.muted{font-size:.84rem;color:var(--muted)}footer{display:flex;flex-direction:column;gap:5px;padding:20px 3px;color:#91aab9;font-size:.72rem;line-height:1.5}footer span:first-child{color:#bed1dc;font-weight:600}.loading{padding:28px;color:var(--muted)}
+@media(max-width:850px){.two{grid-template-columns:1fr}.hyp-grid{grid-template-columns:1fr}.hypothesis-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.hypothesis-list h2{grid-column:1/-1}.case-heading{align-items:stretch}.controls{min-width:180px}}
+@media(max-width:580px){.top{padding:12px;flex-wrap:wrap;gap:9px}.brand strong{font-size:1.3rem}.top-actions{gap:5px}.top-actions .chip{font-size:.61rem}.workspace{padding-top:16px}.case-heading{flex-direction:column;gap:12px}.controls{flex:auto;min-width:0}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.metric{padding:11px}.metric small{font-size:.74rem}.panel{padding:13px}.chain{display:grid;grid-template-columns:1fr 1fr;gap:8px}.chain>i{display:none}.chain div{padding:10px}.tabs button{padding:11px 10px;font-size:.83rem}.signal-summary div{padding:8px}.filter-row{flex-direction:column}.hyp-option b{font-size:.84rem}.score strong{font-size:1.7rem}.primary-hyp h3,.primary-hyp h2{font-size:1.1rem}.rank{gap:8px;grid-template-columns:minmax(100px,1fr) minmax(30px,.5fr) 39px;font-size:.8rem}.approval .btn{width:100%}.formula{gap:8px}.record-top{gap:5px}}
+progress.bar,progress.rank-bar{appearance:none;-webkit-appearance:none;width:100%;border:0}progress::-webkit-progress-bar{background:#263b48;border-radius:5px}progress::-webkit-progress-value{background:linear-gradient(90deg,#35aa92,#76e7ca);border-radius:5px}progress::-moz-progress-bar{background:#64e6c6;border-radius:5px}
+@media(max-width:580px){.tabs{flex-wrap:wrap;overflow:visible;gap:2px}.tabs button{flex:1 0 auto;padding:10px 9px;font-size:.79rem}}
+:root{--bg:#070d19;--panel:#111b2e;--panel2:#16243b;--line:#293952;--text:#f1f5f9;--muted:#a6bad2;--teal:#22d3ee;--violet:#b59aff;--green:#34d399;--red:#fb7185;--amber:#fbbf24;--sky:#60baff;--ink:#091424;--radius:14px;font:13px/1.45 Inter,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light;--bg:#f1f5f9;--panel:white;--panel2:#f6f9fe;--line:#cbd5e1;--text:#0f172a;--muted:#465d74;--teal:#00687e;--violet:#6442b9;--green:#087557;--red:#b31c44;--amber:#895000;--sky:#115fa0;--ink:#f8fafc}
+body{background:radial-gradient(ellipse at 85% 0,color-mix(in srgb,var(--violet) 8%,transparent),transparent 42%),var(--bg)}
+.top,.metric,.panel,.record,.check,.signal,.chain div,.rank,.hyp-option,.btn.secondary,.formula,.banner,.banner.info,select,input:not([type=checkbox]),textarea{background:var(--panel);color:var(--text);border-color:var(--line)}
+.top{padding-block:11px}.emblem{background:#09263d;border-color:#1d7089}.emblem span,.emblem b,.emblem i{color:#22d3ee}.emblem span{border-color:currentColor}.emblem b,.emblem i{background:currentColor}
+.switcher,.linehead,.glyph,.legend{display:flex;align-items:center;gap:8px}.switcher{font-size:12px;font-weight:500}.switcher svg{width:16px;color:var(--teal)}.linehead{justify-content:space-between;flex-wrap:wrap}
+.workspace{max-width:1520px;padding-top:16px}.case-heading{margin-bottom:14px}.case-title p,.eyebrow{margin:4px 0}.eyebrow,.issue-key,.vertex small,.detail small,time,.score strong{font-family:'IBM Plex Mono',Consolas,monospace;letter-spacing:0;font-size:11px}
+h1{font:600 22px/28px Inter,system-ui,sans-serif}h2{font-size:16px}.metric{position:relative;padding:11px 14px;gap:1px;overflow:hidden;border-radius:10px}.metric strong{font-size:21px;color:var(--tone)}.metric:after{content:'';position:absolute;background:radial-gradient(circle,color-mix(in srgb,var(--tone) 16%,transparent),transparent 70%);width:135px;height:135px;right:-36px;top:-36px}
+.metric,.change,.fact{--tone:var(--teal)}.metric:nth-child(2),.idea,.infer{--tone:var(--violet)}.metric:nth-child(3),.network,.against{--tone:var(--red)}.metric:nth-child(4),.alert{--tone:var(--amber)}.check{--tone:var(--green)}.past{--tone:var(--sky)}
+.glyph,.vertex.check,.detail.check{display:flex}.vertex.check,.detail.check{background:var(--panel);margin:0}.detail.check{display:block}.chip,.chip.neutral,.rank,.record,.hyp-option,.signal,.check,.formula{background:var(--panel2);color:var(--text)}
+.banner.demo,.chip.amber,.banner.error,.banner.success,.chip.teal,.tabs button.active,.hyp-option.active,.btn.secondary:hover:not(:disabled){--shade:var(--teal);background:color-mix(in srgb,var(--shade) 8%,var(--panel));color:var(--shade);border-color:color-mix(in srgb,var(--shade) 40%,var(--line))}
+.banner.demo,.chip.amber{--shade:var(--amber)}.banner.error{--shade:var(--red)}.banner.success{--shade:var(--green)}
+.chip{border-radius:20px;gap:6px;padding:5px 9px}.chip:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}.btn.primary{background:var(--teal);color:var(--bg);border-color:transparent}.btn.primary:hover:not(:disabled){background:var(--teal);filter:brightness(1.08)}
+.tabs,.content{margin-top:10px}.banner{padding:7px 11px}.tabs button.active{border-color:var(--teal)}.time-item{grid-template-columns:84px 14px 1fr}.score strong{font-size:24px}.checks,footer span:first-child{color:var(--text)}
+.legend{flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:11px;margin:6px 0 13px}.legend span:before{content:'';display:inline-block;vertical-align:middle;width:20px;margin-right:6px;border-top:2px solid var(--teal)}.legend span:nth-child(2):before{border-top:2px dashed var(--violet)}.legend span:last-child:before{border-top:2px dashed var(--red)}
+.mapbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,26%);gap:12px}.mapbody.wide{grid-template-columns:1fr}
+.plot{position:relative;display:flex;align-items:stretch;justify-content:space-around;gap:6%;padding:22px 24px 22px 12px;border-radius:12px;background:radial-gradient(circle,color-mix(in srgb,var(--muted) 18%,transparent) .8px,transparent 1px) 0 0/16px 16px,radial-gradient(ellipse at 86% 52%,color-mix(in srgb,var(--violet) 11%,transparent),transparent 50%),var(--ink);border:1px solid var(--line);min-height:336px}
+.lane{display:flex;flex:1 1 0;min-width:0;flex-direction:column;gap:26px;justify-content:space-evenly}
+.vertex{display:flex;position:relative;align-items:center;text-align:left;gap:9px;padding:12px 9px;background:var(--panel);border:1px solid color-mix(in srgb,var(--tone) 42%,var(--line));border-radius:9px;box-shadow:0 4px 14px #0001;min-height:78px;overflow-wrap:anywhere}
+.vertex b,.vertex.check b{display:block;font-size:13px;line-height:1.32;margin-top:4px}.vertex small,.vertex.check small{color:var(--tone);font-size:10px;margin:0}.glyph{color:var(--tone);flex:none;width:30px;height:30px;justify-content:center;background:color-mix(in srgb,var(--tone) 12%,transparent);border-radius:8px}
+.vertex[aria-pressed=true],.vertex:hover,.vertex:focus-visible{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 19%,transparent),0 0 25px color-mix(in srgb,var(--tone) 15%,transparent)}
+.wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.edge,marker,.relation{color:var(--tone)}.edge path{fill:none;stroke:currentColor;stroke-width:1.6;opacity:.54}.edge.infer path,.edge.against path{stroke-dasharray:6 5}.edge.lit path{opacity:1;stroke-width:2.2}.edge.lit:not(.fact) path{animation:flow 3s linear infinite}.edge path.hit{stroke:transparent;stroke-width:14;pointer-events:stroke}
+.detail,.detail.check{padding:15px;border:1px solid var(--line);background:var(--panel2);border-radius:11px;min-width:0;overflow-wrap:anywhere}.detail h3{margin:12px 0 4px;font-size:16px}.detail h4{margin:12px 0 3px}.detail p{margin-top:9px;max-height:152px;overflow:auto}.detail .btn{margin-top:13px;width:100%}.relation{display:block;background:none;border:0;padding:6px 0;text-align:left;font-size:12px}.relation:hover{text-decoration:underline}.hint{margin-top:10px;font-size:11px}
+button,input,textarea,select,.record,.metric,.signal,.check,.panel,.glyph,.edge path,.excerpt,.chip,.emblem span{transition:background-color .22s,color .22s,box-shadow .22s,border-color .22s,transform .2s,opacity .2s}
+:is(.metric,.record,.check,.signal,textarea,select,input,.hyp-option,.rank,.btn):is(:hover,:focus-within){border-color:var(--teal);box-shadow:0 3px 16px color-mix(in srgb,var(--teal) 10%,transparent)}
+:is(.metric,.record,.signal,.check):hover,.btn:not(:disabled):hover{transform:translateY(-2px)}.vertex:hover .glyph,.vertex.near .glyph{transform:scale(1.1)}.brand:hover .emblem span{transform:rotate(135deg)}button:active:not(:disabled){transform:scale(.98)}.tabs button:hover,.record-open:hover{color:var(--teal)}
+@keyframes flow{to{stroke-dashoffset:-44}}@keyframes enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.detail,.content>.two,.hyp-grid,.approval,.map,.banner.success{animation:enter .28s ease-out}
+@media(max-width:1090px){.mapbody{grid-template-columns:1fr}.detail p{max-height:110px}.vertex{padding:10px 7px}.detail .btn{width:auto}}
+@media(max-width:770px){.vertex,.vertex.check{flex-direction:column;align-items:flex-start;gap:4px}.plot{gap:5%;padding-left:8px}.top{flex-wrap:wrap}.vertex b,.vertex.check b{font-size:12px}.map{padding:10px}}
+@media(max-width:580px){.plot{display:grid;grid-template-columns:1fr 1fr;gap:30px 24px;padding:12px 21px 12px 7px}.lane{justify-content:flex-start}.lane:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}.vertex,.vertex.check{min-height:122px;width:100%}.vertex small,.vertex.check small{font-size:10px}.linehead .btn{font-size:11px;padding:7px}.top-actions{width:100%;justify-content:space-between}.switcher{padding:6px;font-size:11px}.metrics{gap:6px}.metric{padding:9px}.metric small{display:none}.workspace{padding:10px}.tabs button{min-height:42px}.glyph{height:24px;width:24px}.detail .btn{width:100%}.plot:has(.lane:only-child){display:flex}.map h2{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;transform:none!important}}
+:root[data-motion=off] *{transition:none!important;animation:none!important;transform:none!important}
+.vertex:not(.near){opacity:.81}.vertex:focus-visible,.vertex:hover{opacity:1}.vertex.near:not([aria-pressed=true]){border-color:var(--tone)}.edge:hover path:first-child{stroke-width:3;opacity:1}
+:root[data-theme=light] .btn.primary{color:white}.detail.check b{font-size:inherit}.record-open,.rank,.check,.hyp-option,.relation{overflow-wrap:anywhere}
+@media(max-width:580px){.plot .lane:not(:last-child) .vertex{min-height:125px}.top-actions{justify-content:flex-start}}
+</style></head>
+<body><main id="app"><div class="loading">Loading Causenviq…</div></main><script>const __CAUSENVIQ_PREVIEW__ = true;
+// Causenviq: transparent, deterministic evidence correlation; not a probability model.
+function plain(value) {
+  if(typeof value==='string') return value;
+  if(!value || typeof value!=='object') return '';
+  return [value.text,...(Array.isArray(value.content)?value.content.map(plain):[])].filter(Boolean).join(' ');
+}
+const words = new Set('this that with from have were will your issue after before network incident service change team when into been about their current user ticket reported observed'.split(' '));
+const tokenize = value => new Set((String(value).toLowerCase().match(/[a-z0-9][a-z0-9-]{2,}/g)||[]).filter(x=>!words.has(x)));
+function normalizeIssue(issue){
+ const f=issue.fields||{};
+ return {id:String(issue.key||'UNKNOWN'),title:String(f.summary||'Untitled issue'),detail:plain(f.description).slice(0,14000),type:f.issuetype?.name||'Jira issue',time:null,updated:f.updated||null,labels:f.labels||[]};
+}
+function all(e){return [e.title,e.detail,...(e.labels||[])].join(' ');}
+function rankRelated(current,candidates,limit=12){
+ const a=tokenize(all(current));
+ return candidates.filter(x=>x.id!==current.id).map(record=>{
+  const b=tokenize(all(record)),matches=[...a].filter(t=>b.has(t));
+  return {record,matches,score:matches.length/Math.max(1,Math.sqrt(a.size*b.size))};
+ }).filter(x=>x.matches.length>0).sort((a,b)=>b.score-a.score||a.record.id.localeCompare(b.record.id)).slice(0,limit);
+}
+const rules=[
+ {id:'config',name:'Configuration regression',category:'NETWORK',support:[
+ ['Recent configuration change',/\b(?:acl|firewall|routing|configuration|policy|maintenance)\b.{0,65}\b(?:change|changed|modified|updated|deployed|maintenance|revision)\b|\b(?:change|modified|updated|deployed)\b.{0,60}\b(?:acl|firewall|routing|configuration|policy)\b/i,3],
+ ['Routing adjacency or reachability failure',/ospf.{0,50}(?:down|failure|lost|flap)|bgp.{0,45}(?:down|withdraw|failure)|unreachable|packet loss/i,2],
+ ['Comparable historical regression',/previous.{0,70}(?:acl|config|policy)|similar.{0,50}(?:acl|config|policy)|historical.{0,50}(?:acl|config|policy)/i,2]],
+ against:[['No configuration change found',/no (?:recent |authorized )?(?:configuration|policy|acl) change|configuration unchanged/i,3],['Physical fault confirmed',/confirmed (?:fiber cut|cable fault|optic failure)/i,2]],
+ checks:['Compare the approved change diff with the last working configuration.','Check adjacency, affected VLANs, and firewall counters using authorized read-only access.','Confirm the change timestamp precedes the first observed failure.']},
+ {id:'physical',name:'Link-layer disruption',category:'NETWORK',support:[
+ ['Interface or uplink failure',/\b(?:link|interface|uplink)\s+(?:is\s+)?down\b|loss of signal|fiber cut/i,3],
+ ['Physical errors',/crc errors?|optic failure|cable fault|loss of signal/i,3],
+ ['Routing instability',/ospf.{0,40}(?:down|lost|failure)|bgp.{0,40}(?:down|failure)|packet loss/i,1]],
+ against:[['Links reported healthy',/links? (?:are )?(?:up|healthy)|interfaces? (?:are )?up|no crc errors|optics normal/i,3]],
+ checks:['Review link state, optical diagnostics and error counters.','Compare redundant paths and physical alarm timestamps.','Confirm the affected devices share the suspect path.']},
+ {id:'identity',name:'Possible unauthorized access incident',category:'SECURITY',support:[
+ ['Authentication anomalies',/failed (?:logins?|authentication)|authentication failure|brute.force|password spray/i,3],
+ ['Privileged target',/\badmin\b|privileged account|administrator|privilege escalation/i,2],
+ ['Unusual source or session',/unexpected location|unusual source|unknown device|impossible travel|unexpected session/i,2]],
+ against:[['No successful unauthorized login reported',/no successful unauthorized (?:login|access)|no successful login|no confirmed compromise|all attempts blocked/i,2],['Known approved activity',/confirmed authorized activity|approved identity test|approved penetration test/i,3]],
+ checks:['Correlate authentication and MFA outcomes for the affected identity.','Verify the origin and whether any unauthorized session succeeded.','Escalate to the SOC if evidence warrants; do not assume compromise.']},
+ {id:'dns',name:'DNS or service dependency failure',category:'SERVICE',support:[
+ ['Resolver failure',/dns.{0,55}(?:timeout|failure|unreachable|error)|nxdomain|resolver.{0,30}timeout/i,3],
+ ['Application connectivity failure',/application.{0,55}(?:unreachable|timeout|failure)|service unavailable|connection refused/i,2],
+ ['Resolver change',/resolver.{0,45}(?:change|maintenance|updated)|dns.{0,40}(?:change|maintenance|updated)/i,2]],
+ against:[['DNS healthy',/dns resolution (?:normal|healthy|successful)|resolver healthy|dns tests passed/i,3]],
+ checks:['Compare DNS resolution from affected and unaffected clients.','Check resolver status, recent changes and upstream dependencies.','Validate application health independently of DNS.']},
+ {id:'malware',name:'Possible endpoint compromise',category:'SECURITY',support:[
+ ['Endpoint alert',/endpoint alert|edr alert|malware detected|suspicious process/i,3],
+ ['Unexpected persistence or outbound activity',/unexpected outbound|unusual outbound|persistence alert|unknown scheduled task/i,2],
+ ['Multiple affected assets',/multiple endpoints|multiple hosts/i,2]],
+ against:[['Known authorized software',/confirmed benign|approved software update|false positive confirmed/i,3]],
+ checks:['Validate endpoint alert provenance and affected systems.','Review process and outbound connection telemetry with the SOC.','Follow the approved containment procedure only after validation.']}
+];
+function matchSignal(record,pattern,positive){
+ const value=all(record),matches=value.matchAll(new RegExp(pattern.source,pattern.flags.includes('g')?pattern.flags:pattern.flags+'g'));
+ for(const match of matches){
+   // Simple negation guard: do not count a direct "no CRC errors"/"not observed" as positive evidence.
+   // Complex negation and statements about separate assets still require human interpretation.
+   const prefix=value.slice(Math.max(0,match.index-32),match.index);
+   const suffix=value.slice(match.index+match[0].length,match.index+match[0].length+30);
+   if(positive&&(/\b(?:no|not|without|zero)\s+(?:[a-z]+\s+){0,2}$/i.test(prefix)||/^\s+(?:was |were |is |are )?(?:not observed|not detected|not confirmed)/i.test(suffix)))continue;
+   const start=Math.max(0,match.index-35),end=Math.min(value.length,match.index+match[0].length+65);
+   return value.slice(start,end).trim();
+ }
+ return null;
+}
+function analyze(records){
+ const clean=records.slice(0,60).filter(x=>x&&typeof x.id==='string').map(x=>({...x,title:String(x.title||'').slice(0,300),detail:String(x.detail||'').slice(0,14000),labels:Array.isArray(x.labels)?x.labels.map(String):[]}));
+ const hypotheses=rules.map(rule=>{
+   const scan=(defs,positive)=>defs.flatMap(([label,pattern,weight])=>{
+     const matches=clean.flatMap(e=>{const excerpt=matchSignal(e,pattern,positive);return excerpt?[{id:e.id,excerpt}]:[];});
+     return matches.length?[{label,weight,sources:matches}]:[];
+   });
+   const support=scan(rule.support,true),against=scan(rule.against,false);
+   const positive=support.reduce((s,x)=>s+x.weight,0),negative=against.reduce((s,x)=>s+x.weight,0);
+   const sources=[...new Set(support.flatMap(x=>x.sources.map(y=>y.id)))];
+   const score=Math.max(0,positive-negative);
+   return {id:rule.id,name:rule.name,category:rule.category,support,against,score,max:rule.support.reduce((s,x)=>s+x[2],0),positive,negative,sourceCount:sources.length,checks:rule.checks,assessment:support.length>=2&&sources.length>=2?'Corroborated indicators':support.length?'Limited indicators':'Insufficient evidence'};
+ }).filter(x=>x.support.length).sort((a,b)=>b.score-a.score||b.sourceCount-a.sourceCount||a.name.localeCompare(b.name));
+ const timeline=clean.filter(x=>x.time&&Number.isFinite(Date.parse(x.time))).sort((a,b)=>Date.parse(a.time)-Date.parse(b.time));
+ return {hypotheses,timeline,untimed:clean.filter(x=>!timeline.includes(x)),records:clean,limitations:'Rule-based evidence weights, not probabilities or proof. Repetition of a signal does not increase its weight. Source excerpts require human validation; event timing and causality are not inferred. No infrastructure changes are executed.'};
+}
+function parseEvidence(input){
+ return String(input||'').slice(0,24000).split(/\r?\n/).filter(s=>s.trim()).slice(0,60).map((line,i)=>{
+   const m=line.match(/^\s*([A-Z][A-Z0-9]+-\d+)\s*[:|\-]?\s*(.*)$/);
+   return {id:m?.[1]||'EXCERPT-'+(i+1),title:'Provided excerpt',detail:m?.[2]||line,type:'Rovo excerpt',time:null};
+ });
+}
+function buildReport(analysis,incident,checks=[],mode='demo'){
+ const h=analysis.hypotheses[0];
+ return [
+  'CAUSENVIQ | INCIDENT REVIEW',mode==='demo'?'SYNTHETIC DEMONSTRATION — not a real incident':'JIRA EVIDENCE REVIEW — human validation required',
+  'Incident: '+incident.id+' — '+incident.title,
+  'Evidence records: '+analysis.records.map(r=>r.id).join(', '),
+  '', 'Leading explanation: '+(h?h.name+' ('+h.score+'/'+h.max+' heuristic points; '+h.assessment+')':'Insufficient evidence'),
+  ...(h?['Supporting signals:',...h.support.map(s=>'• '+s.label+' ['+s.sources.map(x=>x.id).join(', ')+']'),'Counterevidence:',...(h.against.length?h.against.map(s=>'• '+s.label+' ['+s.sources.map(x=>x.id).join(', ')+']'):['• No matching counterevidence in supplied records; absence is not proof.'])]:[]),
+  '', 'Other explanations: '+(analysis.hypotheses.slice(1).map(x=>x.name+' ('+x.score+'/'+x.max+')').join('; ')||'None indicated'),
+  '', 'Validation checklist:',...(h?h.checks.map((s,i)=>(checks.includes(i)?'[Reviewed] ':'[Pending] ')+s):['[Pending] Collect independent evidence.']),
+  '', analysis.limitations,'No network changes performed.'
+ ].join('\n');
+}
+
+const t=(min)=>'2026-12-21T09:'+String(min).padStart(2,'0')+':00+01:00';
+const record=(id,title,detail,type,time)=>({id,title,detail,type,time,labels:[]});
+const scenarios=[
+ {id:'campus',name:'Campus outage + security alerts',severity:'High',description:'A firewall change, OSPF adjacency failure and suspicious login attempts overlap.',records:[
+ record('CVQ-101','Campus connectivity outage','Finance VLAN unreachable; OSPF adjacency failure on core uplink. Application access interrupted.','Incident',t(12)),
+ record('CVQ-093','Approved firewall ACL change','Firewall ACL changed during maintenance; change ticket references the impacted campus segment.','Change',t(4)),
+ record('CVQ-102','Suspicious admin authentication','Multiple failed logins against admin from unexpected location. All attempts blocked; no successful unauthorized login.','Security alert',t(14)),
+ record('CVQ-103','Link health verification','Links are up; optics normal; no CRC errors on campus uplink.','Verification',t(20)),
+ record('CVQ-061','Historical similar ACL regression','Previous ACL configuration change led to OSPF adjacency failure; compare approved diff.','Historical incident',null)]},
+ {id:'identity',name:'Privileged identity incident',severity:'High',description:'Authentication anomalies and a separate approved test must be distinguished.',records:[
+ record('CVQ-201','Privileged authentication anomaly','Repeated failed login to admin account from unusual source. Unexpected session observed; outcome not yet verified.','Incident',t(7)),
+ record('CVQ-202','Identity monitoring alert','Failed authentication for privileged account from unknown device; investigate MFA logs.','Security alert',t(8)),
+ record('CVQ-203','Network health review','Links are up and DNS resolution normal across monitored systems.','Verification',t(13)),
+ record('CVQ-204','Approved security exercise','Approved identity test on a separate test account; do not merge with admin incident without evidence.','Change',t(2))]},
+ {id:'dns',name:'DNS-dependent application failure',severity:'Medium',description:'A resolver maintenance event is followed by application connectivity problems.',records:[
+ record('CVQ-301','Application access failure','Application unreachable from branch users; DNS resolver timeout and service unavailable.','Incident',t(16)),
+ record('CVQ-302','Resolver maintenance','DNS resolver updated during approved maintenance. Verify upstream forwarding.','Change',t(5)),
+ record('CVQ-303','Branch connectivity check','Links are up, optics normal; routing adjacency stable.','Verification',t(20)),
+ record('CVQ-304','Application service check','Application timeout occurs when resolver timeout is observed.','Verification',t(21))]}
+];
+scenarios.unshift({id:'trace',name:'Campus outage · ACL investigation',severity:'Critical',description:'Finance VLAN 104 lost connectivity after a firewall change. A separate login alert needs review.',records:[
+record('CVQ-101','Campus connectivity outage','OSPF adjacency failure in area 0. A multicast filtering issue is suspected. Check the effective policy before attributing the outage to this change.','Incident','2026-12-21T02:16:12Z'),
+record('CR-4022','Firewall ACL change','Firewall ACL modified. Rule 14 references 10.42.0.0/16. The record alone cannot establish which packets were blocked.','Change','2026-12-21T02:14:05Z'),
+record('NET-104','Finance VLAN isolated','Finance VLAN 104 unreachable. Verify routing and the scope of the outage.','Service impact','2026-12-21T02:18:00Z'),
+record('AUTH-03','Admin login anomaly','Failed login attempts targeting a privileged account on the bastion. No confirmed compromise. Verify the identity and MFA outcome.','Security alert','2026-12-21T01:55:10Z'),
+record('INC-8821','Prior ACL regression','March 2026. A previous ACL configuration change affected connectivity. Compare the two policies before drawing conclusions.','Historical incident',null),
+record('PHY-01','Optical link healthy','Links are up and optics normal at verification. This weighs against a persistent physical failure. A transient interruption remains possible.','Verification','2026-12-21T02:22:15Z')
+]});
+
+async function loadJira(){throw Error('Live Jira is available only after Forge deployment.');}
+async function postReview(){throw Error('Demo mode cannot post to Jira.');}
+
+
+
+
+const app=document.getElementById('app');
+const preview=typeof __CAUSENVIQ_PREVIEW__!=='undefined' && __CAUSENVIQ_PREVIEW__;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const state={mode:'demo',scenario:scenarios[0],records:scenarios[0].records,tab:'overview',selected:null,query:'',filter:'All',checks:[],reviewed:false,posting:false,loading:false,error:'',notice:'',scanned:0,related:[],expanded:null,excluded:new Set()};
+const tabs=[['overview','Overview'],['evidence','Evidence'],['hypotheses','Hypotheses'],['response','Response plan'],['report','Handover']];
+const data=()=>analyze(state.records.filter(r=>!state.excluded.has(r.id)));
+const incident=()=>state.records[0];
+function current(a){return a.hypotheses.find(x=>x.id===state.selected)||a.hypotheses[0];}
+function resetReview(){state.checks=[];state.reviewed=false;state.notice='';state.error='';}
+function chooseScenario(id){picked='';state.scenario=scenarios.find(x=>x.id===id)||scenarios[0];state.records=state.scenario.records;state.mode='demo';state.selected=null;state.tab='overview';state.filter='All';state.query='';state.expanded=null;state.excluded.clear();resetReview();}
+function fmtTime(s){return s?new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'UTC'}).format(new Date(s))+' UTC':'Not timestamped';}
+function chip(text,kind='neutral'){return '<span class="chip '+kind+'">'+esc(text)+'</span>';}
+const safeTitle=()=>esc(incident()?.title||'No incident loaded');
+const section=(title,subtitle,body)=>'<section class="panel"><div class="panel-title"><div><h2>'+title+'</h2>'+(subtitle?'<p>'+subtitle+'</p>':'')+'</div></div>'+body+'</section>';
+const button=(action,content,kind='secondary',extra='')=>'<button class="btn '+kind+'" data-action="'+action+'" '+extra+'>'+content+'</button>';
+let picked='',collapsed=false;
+const root=document.documentElement;
+try{root.dataset.theme=localStorage.getItem('cvq-theme')||'dark';root.dataset.motion=localStorage.getItem('cvq-motion')||'on'}catch{}
+const icons={
+ change:'M4 4h16v16H4z M4 10h16M4 15h16M12 4v6M8 10v5M16 10v5M12 15v5',
+ network:'M9 3h6v6H9zM12 9v4M5 17v-4h14v4M2 17h6v5H2zM16 17h6v5h-6z',
+ alert:'M12 2 21 6v6q0 6-9 10-9-4-9-10V6zM12 8v5M12 16h.1',
+ check:'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M8 12l3 3 5-6',
+ past:'M3 5v6h6M3 11a9 9 0 1 1 2 7M12 7v5l4 2',
+ idea:'M12 2 22 12 12 22 2 12zM12 8v5M12 16h.1',
+ sun:'M7 12a5 5 0 1 1 10 0 5 5 0 1 1-10 0M12 1v2M12 21v2M1 12h2M21 12h2M4 4l2 2M18 18l2 2M20 4l-2 2M6 18l-2 2',
+ moon:'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z',
+ pulse:'M2 12h5l3-8 4 16 3-8h5'};
+function ico(k){return '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'}
+function toolsUI(){
+ return ['theme','motion'].map(key=>{
+ const dark=root.dataset.theme!=='light',move=root.dataset.motion!=='off';
+ const label=key==='theme'?(dark?'Light':'Dark'):(move?'Reduce motion':'Enable motion');
+ return button(key,ico(key==='theme'?(dark?'sun':'moon'):'pulse')+label,'secondary switcher');
+ }).join('');
+}
+function model(a){
+ const demo=state.mode==='demo'&&state.scenario.id==='trace';
+ const nodes=a.records.map(r=>({key:r.id,title:r.title,body:r.detail,tag:r.type,meta:r.id+' · '+(r.time?fmtTime(r.time):r.id==='INC-8821'?'Mar 2026':'Undated'),icon:({'Change':'change','Security alert':'alert','Verification':'check','Historical incident':'past'})[r.type]||'network'}));
+ const links=[];
+ const add=(u,v,label,style)=>{if(nodes.some(n=>n.key===u)&&nodes.some(n=>n.key===v))links.push({u,v,label,style})};
+ const hs=demo?a.hypotheses.filter(h=>['config','identity'].includes(h.id)):a.hypotheses;
+ hs.forEach((h,i)=>{
+ nodes.push({key:h.id,title:h.name,body:h.checks.join(' '),tag:'Hypothesis',meta:'H'+(i+1)+' · '+h.score+'/'+h.max+' points',icon:'idea',hyp:true});
+ for(const r of a.records){
+ const has=s=>s.sources.some(x=>x.id===r.id);
+ if(h.support.some(has))add(r.id,h.id,'Supports','infer');
+ if(h.against.some(has))add(r.id,h.id,'Counters','against');
+ }
+ });
+ if(demo){
+ add('CR-4022','CVQ-101','Precedes','fact');
+ add('CVQ-101','NET-104','Precedes','fact');
+ add('CVQ-101','PHY-01','Link up after outage','fact');
+ add('AUTH-03','CR-4022','Earlier event','fact');
+ }
+ return {nodes,links};
+}
+function graphUI(a){
+ const {nodes,links}=model(a);
+ const chosen=nodes.find(n=>n.key===picked)||nodes.find(n=>n.hyp)||nodes[0];
+ const list=links.filter(l=>[l.u,l.v].includes(chosen.key));
+ const card=n=>'<button class="vertex '+n.icon+'" data-node="'+esc(n.key)+'" aria-pressed="'+(n===chosen)+'"><span class="glyph">'+ico(n.icon)+'</span><span><small>'+esc(n.meta)+'</small><b>'+esc(n.title)+'</b></span></button>';
+ const group=ns=>'<div class="lane">'+ns.map(card).join('')+'</div>';
+ const records=nodes.filter(n=>!n.hyp);
+ const lanes=state.mode==='demo'&&state.scenario.id==='trace'?[['CR-4022','AUTH-03','INC-8821'],['CVQ-101','NET-104','PHY-01']].map(ids=>ids.map(k=>records.find(n=>n.key===k)).filter(Boolean)):[records.filter((_,i)=>i%2===0),records.filter((_,i)=>i%2)];
+ const detail='<aside class="detail '+chosen.icon+'"><div class="linehead"><span class="glyph">'+ico(chosen.icon)+'</span>'+chip(chosen.tag)+'</div><h3>'+esc(chosen.title)+'</h3><small>'+esc(chosen.meta)+'</small><p>'+esc(chosen.body)+'</p><h4>Connections</h4>'+(list.map(l=>'<button data-node="'+esc(l.u===chosen.key?l.v:l.u)+'" class="relation '+l.style+'">'+esc(l.label)+' · '+esc(nodes.find(n=>n.key===(l.u===chosen.key?l.v:l.u)).title)+'</button>').join('')||'<p>No linked signals</p>')+button('inspect',chosen.hyp?'Compare hypotheses →':'Open evidence →','primary','data-id="'+esc(chosen.key)+'"')+'</aside>';
+ return '<section class="panel map"><div class="linehead"><h2>Causal Evidence Chain</h2>'+button('drawer',collapsed?'Show inspector':'Hide inspector')+'</div><div class="legend"><span>Recorded sequence</span><span>Inferred support</span><span>Counterevidence</span></div><div class="mapbody '+(collapsed?'wide':'')+'"><div class="plot"><svg class="wires" aria-hidden="true"></svg>'+lanes.concat([nodes.filter(n=>n.hyp)]).filter(l=>l.length).map(group).join('')+'</div>'+(collapsed?'':detail)+'</div><p class="hint">Select a node to trace its connections. Sequence alone does not establish cause.</p></section>';
+}
+function wire(){
+ const plot=app.querySelector('.plot');if(!plot)return;
+ const box=plot.getBoundingClientRect(),ns=[...plot.querySelectorAll('[data-node]')];
+ const pt=k=>ns.find(n=>n.dataset.node===k)?.getBoundingClientRect();
+ const shapes=model(data()).links.map((l,i)=>{
+ const a=pt(l.u),b=pt(l.v);if(!a||!b)return '';
+ const vert=Math.abs(a.x-b.x)<5,dir=b.x>a.x?1:-1;
+ let x=(vert?a.right:dir>0?a.right:a.left)-box.left,y=a.y+a.height/2-box.y;
+ let X=(vert?b.right:dir>0?b.left:b.right)-box.left,Y=b.y+b.height/2-box.y;
+ let bend=vert?20:(X-x)*.48;
+ let path='M'+x+' '+y+' C'+(x+bend)+' '+y+' '+(vert?X+bend:X-bend)+' '+Y+' '+X+' '+Y;
+ const target=ns.find(n=>n.dataset.node===l.v),source=ns.find(n=>n.dataset.node===l.u);
+ const lanes=[...plot.querySelectorAll('.lane')],from=lanes.indexOf(source.parentElement),to=lanes.indexOf(target.parentElement);
+ const corridor=(sx,sy,ex,ey,mid)=>'M'+sx+' '+sy+' C'+mid+' '+sy+' '+mid+' '+ey+' '+ex+' '+ey;
+ if(from===to&&Math.abs(a.top-b.top)<a.height+55){
+   const down=a.top<b.top;
+   path=corridor(a.left+a.width/2-box.left,(down?a.bottom:a.top)-box.top,b.left+b.width/2-box.left,(down?b.top:b.bottom)-box.top,a.left+a.width/2-box.left);
+ }else if(innerWidth<=580&&target.classList.contains('idea')){
+   const mid=from===0?a.right-box.x+10: a.left-box.x-10;
+   const sy=a.y-box.y+a.height/2,tx=b.x-box.x+b.width/2,ty=b.y-box.y;
+   path='M'+((from===0?a.right:a.left)-box.x)+' '+sy+' Q'+mid+' '+sy+' '+mid+' '+(sy+7)+' V'+(ty-20)+' Q'+mid+' '+(ty-12)+' '+(mid+(tx>mid?8:-8))+' '+(ty-12)+' H'+tx+' V'+ty;
+ }else if(to-from===2){
+   const mid=x+plot.clientWidth*.029,end=X-plot.clientWidth*.028;
+   const gap=a.top<box.y+box.height*.4?10:a.top>box.y+box.height*.6?box.height-10:a.bottom-box.y+13;
+   path='M'+x+' '+y+' Q'+mid+' '+y+' '+mid+' '+(y+(gap>y?10:-10))+' L'+mid+' '+gap+' H'+end+' V'+Y+' H'+X;
+ }
+ return '<g class="edge '+l.style+'" data-u="'+esc(l.u)+'" data-v="'+esc(l.v)+'"><title>'+esc(l.u+' · '+l.label+' · '+l.v)+'</title><path d="'+path+'" marker-end="url(#arr'+l.style+')"/><path class="hit" d="'+path+'"/></g>';
+ });
+ plot.querySelector('svg.wires').innerHTML='<defs>'+['fact','infer','against'].map(s=>'<marker id="arr'+s+'" class="'+s+'" orient="auto" markerWidth="6" markerHeight="6" refX="6" refY="3"><path fill="currentColor" d="M0 0L6 3L0 6z"/></marker>').join('')+'</defs>'+shapes.join('');
+ trace();
+}
+function trace(key){
+ const active=key||app.querySelector('.vertex[aria-pressed=true]')?.dataset.node;
+ const near=new Set([active]);
+ app.querySelectorAll('.edge').forEach(e=>{const {u,v}=e.dataset,on=u===active||v===active;e.classList.toggle('lit',on);if(on){near.add(u);near.add(v)}});
+ app.querySelectorAll('.vertex').forEach(n=>n.classList.toggle('near',near.has(n.dataset.node)));
+}
+const resizeGraph=new ResizeObserver(wire);
+for(const ev of ['pointerover','focusin'])app.addEventListener(ev,e=>{const t=e.target.closest('.vertex,.edge');if(t)trace(t.dataset.node||t.dataset.u)});
+for(const ev of ['pointerout','focusout'])app.addEventListener(ev,e=>{if(e.target.closest('.vertex,.edge'))trace()});
+app.addEventListener('keydown',e=>{if(e.key==='Escape'&&app.querySelector('.detail'))app.querySelector('[data-action=drawer]').click()});
+app.addEventListener('click',e=>{
+ const n=e.target.closest('button[data-node]');if(!n)return;
+ picked=n.dataset.node;collapsed=false;
+ const box=app.querySelector('.map');resizeGraph.disconnect();box.outerHTML=graphUI(data());resizeGraph.observe(app.querySelector('.plot'));
+ [...app.querySelectorAll('.vertex')].find(v=>v.dataset.node===picked)?.focus({preventScroll:true});if(innerWidth<=770)app.querySelector('.detail')?.scrollIntoView({block:'nearest'});
+});
+
+function header(){
+ return '<header class="top"><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="42" height="42" aria-hidden="true"><defs><linearGradient id="cvqArc" x1="0" x2="0.9" y1="0" y2="1"><stop stop-color="#20efcf"/><stop offset=".53" stop-color="#22d3ee"/><stop offset="1" stop-color="#9381ff"/></linearGradient></defs><rect width="96" height="96" rx="23" fill="#09162c"/><path d="M71 26a31 31 0 1 0 0 44" stroke="url(#cvqArc)" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M36 38l13 10-13 10m13-10h27" stroke="#dceeff" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/><circle cx="36" cy="38" r="5" fill="#28e7ce"/><circle cx="36" cy="58" r="5" fill="#aa93ff"/><circle cx="74" cy="48" r="6" fill="#22d3ee"/></svg><div><strong>Causenviq</strong><small>Incident intelligence</small></div></div><div class="top-actions">'+toolsUI()+chip(state.mode==='demo'?'SYNTHETIC DEMO':'JIRA WORKSPACE',state.mode==='demo'?'amber':'teal')+(!preview?button('load',state.loading?'Loading…':'Load Jira','secondary',(state.loading||state.posting)?'disabled':''):'')+'</div></header>';
+}
+function toolbar(a){
+ return '<div class="case-heading"><div class="case-title"><div class="eyebrow">'+esc(incident()?.id)+(state.mode==='demo'?' · '+esc(state.scenario.severity.toUpperCase()):'')+'</div><h1>'+safeTitle()+'</h1><p>'+esc(state.mode==='demo'?state.scenario.description:'Investigation based on Jira issues accessible to the signed-in user.')+'</p></div><div class="controls"><label for="scenario">Demo scenario</label><select id="scenario" '+(state.posting||state.loading?'disabled':'')+'>'+scenarios.map(s=>'<option value="'+s.id+'" '+(state.mode==='demo'&&state.scenario.id===s.id?'selected':'')+'>'+esc(s.name)+'</option>').join('')+(state.mode==='live'?'<option selected disabled value="live">Live Jira issue</option>':'')+'</select></div></div><div class="metrics">'+[
+ ['Evidence records',a.records.length+'/'+state.records.length,'Included in analysis'],
+ ['Competing explanations',a.hypotheses.length,'Ranked by rule weights'],
+ ['Counter-signals',a.hypotheses.reduce((s,h)=>s+h.against.length,0),'Across hypotheses'],
+ ['Review status',state.reviewed?'Approved':'Pending',state.mode==='demo'?'Demo only':'Human-controlled']
+ ].map(([label,value,caption])=>'<div class="metric"><span>'+label+'</span><strong>'+esc(value)+'</strong><small>'+caption+'</small></div>').join('')+'</div>';
+}
+function notice(){
+ return (state.error?'<div role="alert" class="banner error">'+esc(state.error)+'</div>':'')+(state.notice?'<div role="status" class="banner success">'+esc(state.notice)+'</div>':'')+'<div class="banner '+(state.mode==='demo'?'demo':'info')+'"><b>'+(state.mode==='demo'?'Synthetic environment.':'Live Jira evidence.')+'</b> '+(state.mode==='demo'?'All records are fictional. Reviews are local and never posted.':'Scanned '+state.scanned+' accessible recent issues in this project. Related records use shared-term ranking. No event times inferred from Jira update dates.')+'</div>';
+}
+function renderOverview(a){
+ const h=a.hypotheses[0];
+ const hypothesis=h?'<div class="primary-hyp"><div>'+chip(h.category,'teal')+'<h3>'+esc(h.name)+'</h3><p>'+esc(h.assessment)+'</p></div><div class="score"><strong>'+h.score+'<small>/'+h.max+'</small></strong><span>heuristic points</span></div></div><progress class="bar" aria-label="Heuristic evidence score" value="'+h.score+'" max="'+h.max+'"></progress><div class="signal-summary"><div><b>'+h.support.length+'</b> supporting signals</div><div><b>'+h.against.length+'</b> counter-signals</div><div><b>'+h.sourceCount+'</b> cited sources</div></div>'+button('hypotheses','Compare hypotheses →','primary'):'<div class="empty">No matching evidence. Add or include more records before forming a conclusion.</div>';
+ const sequence='<div class="timeline">'+a.timeline.map(e=>'<div class="time-item"><time>'+esc(fmtTime(e.time))+'</time><div class="time-track"><i></i></div><div><b>'+esc(e.title)+'</b><small>'+esc(e.id)+' · '+esc(e.type)+'</small></div></div>').join('')+(a.untimed.length?'<div class="untimed"><strong>'+a.untimed.length+' undated records</strong><p>Retained as evidence without a fabricated event time.</p></div>':'')+'</div>';
+ return graphUI(a)+'<div class="two">'+section('Leading explanation','Ranked indicators, not a confirmed root cause.',hypothesis)+section('Event sequence','Explicit event times only.',sequence)+'</div>'+section('Ranked explanations','Select a possibility to inspect the evidence.',a.hypotheses.length?'<div class="rank-list">'+a.hypotheses.map(h=>'<button class="rank" data-action="select-h" data-id="'+esc(h.id)+'"><span>'+esc(h.name)+'</span><progress class="rank-bar" aria-label="Heuristic evidence score" value="'+h.score+'" max="'+h.max+'"></progress><b>'+h.score+'/'+h.max+'</b></button>').join('')+'</div>':'<p>No hypotheses available.</p>');
+}
+function renderEvidence(a){
+ const kinds=['All',...new Set(state.records.map(x=>x.type))];
+ const filtered=state.records.filter(r=>(state.filter==='All'||r.type===state.filter)&&[r.id,r.title,r.detail].join(' ').toLowerCase().includes(state.query.toLowerCase()));
+ return section('Evidence register','Search records, inspect excerpts and exclude irrelevant information to recalculate the chain.',
+  '<div class="filter-row"><input id="search" aria-label="Search evidence" placeholder="Search issue key, title or detail…" value="'+esc(state.query)+'"><select id="filter" aria-label="Filter evidence type">'+kinds.map(k=>'<option '+(k===state.filter?'selected':'')+'>'+esc(k)+'</option>').join('')+'</select></div><div class="record-list">'+(filtered.length?filtered.map(r=>'<article class="record '+(state.excluded.has(r.id)?'excluded':'')+'"><div class="record-top"><div>'+chip(r.type,'neutral')+'<span class="issue-key">'+esc(r.id)+'</span></div><label class="include"><input type="checkbox" data-include="'+esc(r.id)+'" '+(!state.excluded.has(r.id)?'checked':'')+(r.id===incident().id?' disabled':'')+'> Include</label></div><button class="record-open" data-action="toggle-record" data-id="'+esc(r.id)+'" aria-expanded="'+(state.expanded===r.id)+'"><b>'+esc(r.title)+'</b><span>'+(state.expanded===r.id?'−':'+')+'</span></button><p>'+esc(state.expanded===r.id?r.detail:r.detail.slice(0,155)+(r.detail.length>155?'…':''))+'</p><small>'+esc(r.time?fmtTime(r.time):r.updated?'Jira updated: '+new Date(r.updated).toLocaleString():'No event timestamp')+'</small></article>').join(''):'<div class="empty">No evidence matches your search.</div>')+'</div>');
+}
+function renderHypotheses(a){
+ const h=current(a);
+ if(!h)return section('Hypotheses','','<div class="empty">Insufficient signals. Review your evidence selection.</div>');
+ const signals=(list,kind)=>list.length?list.map(s=>'<div class="signal"><div class="signal-label"><strong>'+esc(s.label)+'</strong>'+chip((kind==='support'?'+':'−')+s.weight+' points',kind==='support'?'teal':'amber')+'</div>'+s.sources.map(x=>'<div class="excerpt"><b>'+esc(x.id)+'</b><p>'+esc(x.excerpt)+'</p></div>').join('')+'</div>').join(''):'<p class="muted">No matching '+(kind==='support'?'supporting':'contradictory')+' signals in the included records. This is not proof of absence.</p>';
+ return '<div class="hyp-grid"><aside class="panel hypothesis-list"><h2>Explanations</h2>'+a.hypotheses.map(x=>'<button class="hyp-option '+(h.id===x.id?'active':'')+'" data-action="select-h" data-id="'+x.id+'"><small>'+esc(x.category)+'</small><b>'+esc(x.name)+'</b><span>'+x.score+'/'+x.max+' points · '+x.sourceCount+' sources</span></button>').join('')+'</aside><section class="panel"><div class="primary-hyp"><div>'+chip(h.category,'teal')+'<h2>'+esc(h.name)+'</h2><p>'+esc(h.assessment)+'</p></div><div class="score"><strong>'+h.score+'<small>/'+h.max+'</small></strong><span>heuristic points</span></div></div><div class="formula"><span>+'+h.positive+' support</span><span>−'+h.negative+' counterevidence</span><b>= '+h.score+' points</b></div><h3 class="subhead">Supporting evidence</h3>'+signals(h.support,'support')+'<h3 class="subhead amber-text">Counterevidence</h3>'+signals(h.against,'against')+'<h3 class="subhead">Validation still required</h3><ul class="checks">'+h.checks.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+button('response','Review leading explanation →','primary')+'</section></div>';
+}
+function renderResponse(a){
+ const h=a.hypotheses[0];
+ return section('Response plan','The leading explanation is a working hypothesis. Mark each validation item as reviewed only after performing the appropriate check.',
+ h?'<div class="review-head"><div>'+chip(h.category,'teal')+'<h3>'+esc(h.name)+'</h3></div><strong>'+state.checks.length+'/'+h.checks.length+'</strong></div><progress class="bar" aria-label="Checklist progress" value="'+state.checks.length+'" max="'+h.checks.length+'"></progress><div class="check-list">'+h.checks.map((c,i)=>'<label class="check"><input type="checkbox" data-check="'+i+'" '+(state.checks.includes(i)?'checked':'')+'><span><b>'+esc(c)+'</b><small>'+(state.checks.includes(i)?'Marked reviewed':'Pending human review')+'</small></span></label>').join('')+'</div><div class="banner info"><b>Safety gate.</b> Review does not confirm root cause or execute device changes. Authorization remains with the responsible engineering team.</div>'+button('report','Prepare handover →','primary'):'<div class="empty">Collect more evidence before generating a response plan.</div>');
+}
+function renderReport(a){
+ const report=buildReport(a,incident(),state.checks,state.mode);
+ const h=a.hypotheses[0],ready=!!h&&state.checks.length===h.checks.length;
+ return section('Incident handover','Generate an evidence-linked note for the incident owner. Only an approved live review can be posted to Jira.',
+ '<textarea id="reportText" readonly aria-label="Generated incident handover">'+esc(report)+'</textarea><div class="actions">'+button('copy','Copy report')+button('download','Download .txt')+button('rovo','Copy Rovo brief')+'</div><div class="approval"><label class="check"><input id="approval" type="checkbox" '+(state.reviewed?'checked':'')+(ready&&!state.posting?'':' disabled')+'><span><b>I reviewed the cited evidence and validation checklist.</b><small>'+(ready?'Approval applies only to this report. Changes to evidence reset approval.':'Complete the response checklist to enable approval.')+'</small></span></label>'+button('post',state.posting?'Posting…':state.mode==='demo'?'Record demo approval':'Post approved Jira comment','primary',state.reviewed&&!state.posting&&ready?'':'disabled')+'</div>');
+}
+function render(){
+ resizeGraph.disconnect();const a=data();
+ app.innerHTML=header()+'<div class="workspace">'+toolbar(a)+notice()+'<nav class="tabs" aria-label="Investigation steps">'+tabs.map(([id,label])=>'<button data-action="'+id+'" class="'+(state.tab===id?'active':'')+'" aria-current="'+(state.tab===id?'page':'false')+'">'+label+'</button>').join('')+'</nav><div class="content">'+({overview:renderOverview,evidence:renderEvidence,hypotheses:renderHypotheses,response:renderResponse,report:renderReport}[state.tab](a))+'</div><footer><span>Causenviq UI 2.1 · Causal Evidence Chain</span><span>'+esc(a.limitations)+'</span></footer></div>';const plot=app.querySelector('.plot');if(plot)resizeGraph.observe(plot);
+}
+async function copyText(s){if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(s);else {const t=document.createElement('textarea');t.value=s;document.body.append(t);t.select();if(!document.execCommand('copy')){t.remove();throw Error('Copy unavailable; select the report manually.');}t.remove();}}
+async function live(){
+ state.loading=true;state.error='';render();
+ try{
+  const result=await loadJira(normalizeIssue,rankRelated);
+  picked='';state.records=result.records; state.mode='live';state.scanned=result.scanned;state.related=result.related;state.tab='overview';state.query='';state.filter='All';state.selected=null;state.excluded.clear();resetReview();
+ }catch(e){state.error='Unable to load live Jira evidence: '+e.message+'. Existing workspace retained.';}
+ finally{state.loading=false;render();}
+}
+app.addEventListener('click',async e=>{
+ const b=e.target.closest('button[data-action]');if(!b||b.disabled)return;
+ const action=b.dataset.action;
+ if(['theme','motion'].includes(action)){
+ const d=root.dataset;d[action]=action==='theme'?(d.theme==='light'?'dark':'light'):(d.motion==='off'?'on':'off');
+ try{localStorage.setItem('cvq-'+action,d[action])}catch{}
+ app.querySelector('.top').outerHTML=header();app.querySelector('[data-action='+action+']').focus({preventScroll:true});return}
+ if(action==='drawer'){collapsed=!collapsed;render();app.querySelector('[data-action=drawer]').focus({preventScroll:true});return}
+ if(action==='inspect'){const k=b.dataset.id;if(data().hypotheses.some(h=>h.id===k)){state.selected=k;state.tab='hypotheses'}else{state.query=k;state.filter='All';state.expanded=k;state.tab='evidence'}render();return}
+ if(action==='load'&&!state.posting&&!state.loading){await live();return;}
+ if(tabs.some(x=>x[0]===action)){state.tab=action;state.notice='';render();return;}
+ if(action==='select-h'){state.selected=b.dataset.id;state.tab='hypotheses';render();return;}
+ if(action==='toggle-record'){state.expanded=state.expanded===b.dataset.id?null:b.dataset.id;render();return;}
+ const a=data(),report=buildReport(a,incident(),state.checks,state.mode);
+ if(action==='copy'){try{await copyText(report);state.notice='Report copied.';}catch(err){state.error=err.message;}render();}
+ if(action==='rovo'){const brief='Investigate the following '+(state.mode==='demo'?'SYNTHETIC demonstration':'Jira')+' evidence using the Causenviq Analyze causal evidence action. Separate facts, hypotheses and counterevidence. Do not execute changes.\n'+a.records.map(r=>r.id+': '+r.title+' — '+r.detail).join('\n');try{await copyText(brief);state.notice='Rovo brief copied. Paste it into the Causenviq agent in Rovo Chat after deployment.';}catch(err){state.error=err.message;}render();}
+ if(action==='download'){const url=URL.createObjectURL(new Blob([report],{type:'text/plain'}));const link=document.createElement('a');link.href=url;link.download='causenviq-'+incident().id+'-review.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);state.notice='Report download requested.';render();}
+ if(action==='post'&&state.reviewed&&!state.posting&&a.hypotheses[0]&&state.checks.length===a.hypotheses[0].checks.length){
+  if(state.mode==='demo'){state.notice='Demo review recorded locally. No Jira comment or infrastructure change was made.';render();return;}
+  state.posting=true;state.error='';render();
+  try{const result=await postReview(incident().id,report);state.notice='Jira comment posted'+(result.id?' (ID '+result.id+')':'')+'. No infrastructure change executed.';state.reviewed=false;}
+  catch(err){state.error='Comment not confirmed: '+err.message+'. Check Jira before retrying.';}
+  finally{state.posting=false;render();}
+ }
+});
+app.addEventListener('change',e=>{
+ const t=e.target;
+ if(state.posting)return;
+ if(t.id==='scenario'){chooseScenario(t.value);render();}
+ else if(t.id==='filter'){state.filter=t.value;render();}
+ else if(t.matches('[data-include]')){t.checked?state.excluded.delete(t.dataset.include):state.excluded.add(t.dataset.include);state.selected=null;resetReview();render();}
+ else if(t.matches('[data-check]')){const index=Number(t.dataset.check);state.checks=t.checked?[...new Set([...state.checks,index])]:state.checks.filter(x=>x!==index);state.reviewed=false;state.notice='';render();}
+ else if(t.id==='approval'){state.reviewed=t.checked;state.notice='';render();}
+});
+app.addEventListener('input',e=>{
+ if(e.target.id==='search'){
+  state.query=e.target.value;const pos=e.target.selectionStart;
+  render();const t=document.getElementById('search');t.focus();t.setSelectionRange(pos,pos);
+ }
+});
+render();
+if(!preview)live();
+</script></body></html>

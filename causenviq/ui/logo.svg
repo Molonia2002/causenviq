@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" aria-label="Causenviq">
+<defs><linearGradient id="cvqArc" x1="0" x2="0.9" y1="0" y2="1"><stop stop-color="#20efcf"/><stop offset=".53" stop-color="#22d3ee"/><stop offset="1" stop-color="#9381ff"/></linearGradient></defs>
+<rect width="96" height="96" rx="23" fill="#09162c"/>
+<path d="M71 26a31 31 0 1 0 0 44" stroke="url(#cvqArc)" stroke-width="10" stroke-linecap="round" fill="none"/>
+<path d="M36 38l13 10-13 10m13-10h27" stroke="#dceeff" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="36" cy="38" r="5" fill="#28e7ce"/><circle cx="36" cy="58" r="5" fill="#aa93ff"/><circle cx="74" cy="48" r="6" fill="#22d3ee"/>
+</svg>

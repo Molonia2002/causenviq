@@ -1,0 +1,10 @@
+import fs from 'node:fs/promises';
+import {build} from 'esbuild';
+const root=new URL('../',import.meta.url);
+const path=p=>new URL(p,root);
+await fs.mkdir(path('dist/'),{recursive:true});
+await build({entryPoints:[path('ui/main.js').pathname],bundle:true,format:'iife',platform:'browser',target:'es2020',define:{__CAUSENVIQ_PREVIEW__:'false'},outfile:path('dist/main.js').pathname,minify:true,logLevel:'info'});
+for(const p of ['style.css','logo.svg'])await fs.copyFile(path('ui/'+p),path('dist/'+p));
+const html=await fs.readFile(path('ui/index.html'),'utf8');
+await fs.writeFile(path('dist/index.html'),html.replace('type="module" ',''));
+console.log('Forge Custom UI built in dist/.');
